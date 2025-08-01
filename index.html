@@ -457,11 +457,33 @@
         }
 
         .copyright {
-            color: #94a3b8;
+            color: #04439c;
             font-size: 0.9rem;
             padding-top: 20px;
-            border-top: 1px solid #334155;
+            border-top: 1px solid #c61852;
         }
+        #projects {
+        position: relative;
+        overflow: hidden;
+        background-color: #0f172a; /* optional dark bg */
+        }
+
+        #particles-js {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: 0;
+        pointer-events: none;
+        }
+
+        .portfolio-grid {
+        position: relative;
+        z-index: 1;
+        }
+
+
 
         /* Responsive Design */
         @media (max-width: 992px) {
@@ -533,6 +555,7 @@
 </head>
 
 <body>
+    <div id="particles-js"></div>
     <!-- Header -->
     <header>
         <div class="container">
@@ -644,6 +667,7 @@
 
     <!-- Portfolio Section -->
     <section class="portfolio" id="portfolio">
+        <div id="particles-js"></div>
         <div class="container">
             <h2 class="section-title">My Portfolio</h2>
 
@@ -675,7 +699,7 @@
                 </div>
 
                 <div class="portfolio-item">
-                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Cortex360 SQLquery+UI" alt="Dashboard UI"
+                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Cortex360 SQLquery+UI" alt="Cortex360 SQLquery"
                         class="portfolio-img">
                     <div class="portfolio-info">
                         <h3>Cortex360 SQLquery</h3>
@@ -877,36 +901,56 @@
                 header.style.background = 'white';
             }
         });
-           // 🔽 Add this part below everything else — it's for the form
-    const form = document.getElementById("contact-form");
-    const thankYou = document.getElementById("thank-you-message");
+        // 🔽 Add this part below everything else — it's for the form
+        const form = document.getElementById("contact-form");
+        const thankYou = document.getElementById("thank-you-message");
 
-    if (form) {
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
+        if (form) {
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
 
-            const formData = new FormData(form);
+                const formData = new FormData(form);
 
-            fetch(form.action, {
-                method: "POST",
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }).then(response => {
-                if (response.ok) {
-                    form.reset();
-                    thankYou.style.display = "block";
-                } else {
-                    alert("Oops! Something went wrong. Please try again.");
-                }
-            }).catch(error => {
-                alert("Oops! There was a problem submitting the form.");
+                fetch(form.action, {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        form.reset();
+                        thankYou.style.display = "block";
+                    } else {
+                        alert("Oops! Something went wrong. Please try again.");
+                    }
+                }).catch(error => {
+                    alert("Oops! There was a problem submitting the form.");
+                });
             });
-        });
-        
-    }
+
+        }
     </script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+     <script>
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 80 },
+      size: { value: 3 },
+      move: { speed: 2 },
+      line_linked: { enable: true },
+      color: { value: "#ffffff" }
+    },
+    interactivity: {
+      events: {
+        onhover: { enable: true, mode: "repulse" }
+      }
+    }
+  });
+</script>
+
+
+
 </body>
 
 </html>
